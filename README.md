@@ -2,13 +2,13 @@
 
 Review Sea of Thieves pirates on Windows, compare candidates, and keep the final choice in your hands.
 
-**[Download Pirate Lens 1.8 for Windows x64](https://github.com/Toetjesman/PirateLens/releases/download/v1.8.0/PirateLens-1.8.exe)**  ·  [Release details](https://github.com/Toetjesman/PirateLens/releases/tag/v1.8.0)
+**[Download Pirate Lens 1.9 for Windows x64](https://github.com/Toetjesman/PirateLens/releases/download/v1.9.0/PirateLens-1.9.exe)**  ·  [Release details](https://github.com/Toetjesman/PirateLens/releases/tag/v1.9.0)
 
-The standalone executable includes the .NET desktop runtime. Choose **PirateLens-1.8.exe** under **Assets** if you use the release page. GitHub's automatic source archives contain the files in this download repository and do not include the application.
+The standalone executable includes the .NET desktop runtime. Choose **PirateLens-1.9.exe** under **Assets** if you use the release page. GitHub's automatic source archives contain the files in this download repository and do not include the application.
 
 ## Get started
 
-1. Save **PirateLens-1.8.exe** and open it on Windows 10 version 2004 or newer, including Windows 11. The executable is unsigned. Only run it if you trust the publisher.
+1. Save **PirateLens-1.9.exe** and open it on Windows 10 version 2004 or newer, including Windows 11. The executable is unsigned. Only run it if you trust the publisher.
 2. Select **Offline demo** to check the interface without an API account or game input.
 3. For window issues, load the Infinite Pirate Generator and select **Game window → Test focus**. Keep the game visible. This test stays local and sends no game keys.
 4. For a read-only review, supply your own DeepSeek API key and choose **Screenshots** or **Check view**. API calls cost money and send screenshots and references to DeepSeek. If you enable personal examples, reviews can include your calibration images.
@@ -16,6 +16,12 @@ The standalone executable includes the .NET desktop runtime. Choose **PirateLens
 ## When another app takes focus
 
 During **Start cycle**, Pirate Lens pauses game input for a temporary focus change. Leave the game in front or switch back to the original window within 60 seconds. It must remain stable for 1.2 seconds. Pirate Lens checks the generator, pirate identity and favorite indicator before allowing further input. Reviews of captured images may finish during a pause. A fresh comparison uses the DeepSeek API and can add to usage.
+
+An amber countdown in the Pirate Lens footer and window title shows the remaining time to return. A separate green line shows the DeepSeek request phase, elapsed time or retry delay. Both waits can appear together.
+
+If Windows Search holds the foreground for at least 0.6 seconds during a live pause, Pirate Lens verifies SearchHost's system path and the original game window before asking Windows once to bring the game back. Windows may decline. Switch back manually if needed. Other apps never trigger an activation request during a cycle.
+
+The Activity log records **focus.restore** for the activation result, **focus.returned** when Pirate Lens first detects the game is back in front, and **focus.resumed** after revalidation. Copied summaries include recent return and recovery events.
 
 A mismatch, unclear result, replaced window or repeated interruption can stop the run. If focus changes during a keypress, Pirate Lens attempts to release the key and stops so you can check the wheel. It never repeats an uncertain input.
 
@@ -31,12 +37,12 @@ The ZIP includes a readable report and a timeline with timestamps, settings, API
 
 Automating the game can put your account at risk. Review [Rare's guidance on macros](https://www.seaofthieves.com/community/forums/topic/78552/macros-against-the-rules/2). Use live input only where permitted. A redraw can permanently discard open pirates. Verify your bindings first. Hold **F8** to stop. You make the final selection.
 
-This is an unofficial tool. The 1.8 build passed offline simulations. Accuracy and behavior in a live game can vary.
+This is an unofficial tool. The 1.9 build passed offline simulations. Accuracy and behavior in a live game can vary.
 
 ## Verify the download
 
 From the folder where you saved the EXE, run this in PowerShell.
 
-    Get-FileHash -Algorithm SHA256 -LiteralPath .\PirateLens-1.8.exe
+    Get-FileHash -Algorithm SHA256 -LiteralPath .\PirateLens-1.9.exe
 
-The SHA-256 for version 1.8 is `04b7def3261058ebcbf2c463919dfd97dfda751064db84a66c888fd2bcd8e822`.
+The SHA-256 for version 1.9 is `8069f3be2eab27918b16a5f01e3837339a7c408220bdf369b62aa492b19b669a`.
