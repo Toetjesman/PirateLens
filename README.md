@@ -2,16 +2,36 @@
 
 Review Sea of Thieves pirates on Windows, compare candidates, and keep the final choice in your hands.
 
-**[Download Pirate Lens 1.9.2 for Windows x64](https://github.com/Toetjesman/PirateLens/releases/download/v1.9.2/PirateLens-1.9.2.exe)**  ·  [Release details](https://github.com/Toetjesman/PirateLens/releases/tag/v1.9.2)
+**[Download Pirate Lens 1.9.3 for Windows x64](https://github.com/Toetjesman/PirateLens/releases/download/v1.9.3/PirateLens-1.9.3.exe)**  ·  [Release details](https://github.com/Toetjesman/PirateLens/releases/tag/v1.9.3)
 
-The standalone executable includes the .NET desktop runtime. Choose **PirateLens-1.9.2.exe** under **Assets** if you use the release page. GitHub's automatic source archives contain the files in this download repository and do not include the application.
+The standalone executable includes the .NET desktop runtime. Choose **PirateLens-1.9.3.exe** under **Assets** if you use the release page. GitHub's automatic source archives contain the files in this download repository and do not include the application.
 
 ## Get started
 
-1. Save **PirateLens-1.9.2.exe** and open it on Windows 10 version 2004 or newer, including Windows 11. The executable is unsigned. Only run it if you trust the publisher.
+1. Save **PirateLens-1.9.3.exe** and open it on Windows 10 version 2004 or newer, including Windows 11. The executable is unsigned. Only run it if you trust the publisher.
 2. Select **Offline demo** to check the interface without an API account or game input.
 3. For window issues, load the Infinite Pirate Generator and select **Game window → Test focus**. Keep the game visible. This test stays local and sends no game keys.
 4. For a read-only review, supply your own DeepSeek API key and choose **Screenshots** or **Check view**. API calls cost money and send screenshots and references to DeepSeek. If you enable personal examples, reviews can include your calibration images.
+
+## Running for four hours
+
+In **Game window**, set **Hours** to **4** and **Rounds** to **0**. Set **Budget** to **0** only if you want no spending limit. A positive round or budget limit can finish the run early. The timer starts after the initial capture, includes recovery waits and lets the current wheel finish. Hold **F8** to stop.
+
+Keep the generator visible in front, with the PC on reliable power and the session unlocked. During **Start cycle**, Pirate Lens [asks Windows to keep the computer and display awake](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate) and releases the request when the cycle ends. The request does not override intentional sleep, a closed lid, a screen saver or a lock.
+
+### What can recover
+
+- After a redraw, the app samples the screen for 350 ms to 1.4 seconds beyond the configured draw delay before checking the new pirate. It can take up to three observations to resolve unclear menu details without repeating a key.
+- If an open pirate changes during a grading recheck, Pirate Lens discards the provisional scan. It must verify a stable open pirate and the original redraw when applicable, then scan all eight positions before changing favorites. This can happen once per wheel. A second conflict stops the run.
+- Live network and service retries wait at least 2, 15 and 60 seconds respectively for consecutive failures. A server-requested delay of up to 180 seconds is honored. All failures share the four-attempt cap per observation. A fresh comparison must confirm the game state before input after a network delay. Recovery can add time and paid API calls.
+- A temporary blank frame or capture timeout can restart capture of the same game window. If the menu footer changes during a live grading sequence, a fresh sequence can start once after the original menu, pirate and favorite state are verified.
+- A failed private history write warns once. A locked shortlist gets a replacement retry and then an alternate filename. A failure to save a completed wheel stops further edits and keeps the last successful file.
+
+### When it still stops
+
+An uncertain keypress, a conflicting favorite state, a missing saved pirate, a failed turn or redraw, a closed or moved window, a focus loss lasting 60 seconds, unresolved evidence or repeated interruptions can still stop the run. API access problems, insufficient balance, exhausted retries and unavailable storage can also end it. An uninterrupted session is not guaranteed. Pirate Lens never makes the final pirate selection.
+
+Use **Activity log** to check **wheel.rescan** and **wheel.rescanned**, **service.resumed**, **capture.reset**, **capture.recovered** and any final error. Open the last saved shortlist and compare it with the game before restarting an interrupted run.
 
 ## When the picture changes before Next
 
@@ -25,7 +45,7 @@ The Activity log shows **wheel.recheck** when the check starts, **wheel.recovere
 
 Use **Face review → Thorough** and **Game window → Check view** to test a complete review without game keys. This uses the paid API. **Test focus** checks the window only.
 
-HTTP 200 means DeepSeek replied. Pirate Lens also checks each required result before accepting a grade. If the format is wrong, version 1.9.2 can ask for a corrected assessment of the same captured images. Each assessment has at most four attempts, including connection retries. Extra attempts can increase time and cost. Menu and comparison reads have one format retry.
+HTTP 200 means DeepSeek replied. Pirate Lens also checks each required result before accepting a grade. If the format is wrong, version 1.9.3 can ask for a corrected assessment of the same captured images. Each assessment has at most four attempts, including connection retries. Extra attempts can increase time and cost. Menu and comparison reads have one format retry.
 
 Check **Activity log** for **api.retry** or **api.failed**. For a known missing or invalid field, the message identifies where the format failed. Unknown field names and the reply text stay out of shared reports. The run stops if the grade cannot be validated. A failed review cannot count as a rejection or cause a redraw.
 
@@ -53,12 +73,12 @@ The ZIP includes a readable report and a timeline with timestamps, settings, API
 
 Automating the game can put your account at risk. Review [Rare's guidance on macros](https://www.seaofthieves.com/community/forums/topic/78552/macros-against-the-rules/2). Use live input only where permitted. A redraw can permanently discard open pirates. Verify your bindings first. Hold **F8** to stop. You make the final selection.
 
-This is an unofficial tool. The 1.9.2 build passed offline simulations. Accuracy and behavior in a live game can vary.
+This is an unofficial tool. The 1.9.3 build passed offline simulations. Accuracy and behavior in a live game can vary.
 
 ## Verify the download
 
 From the folder where you saved the EXE, run this in PowerShell.
 
-    Get-FileHash -Algorithm SHA256 -LiteralPath .\PirateLens-1.9.2.exe
+    Get-FileHash -Algorithm SHA256 -LiteralPath .\PirateLens-1.9.3.exe
 
-The SHA-256 for version 1.9.2 is `256f35dca3aa50ec3c9666fde3f186a7db3dc91dbe09d04763412077fa26b4c6`.
+The SHA-256 for version 1.9.3 is `eb3e8879ea9fc62668aeececf8f63f351a8639de3a00f10b8aabcd8e2e985b73`.
